@@ -4,7 +4,7 @@ mod operations;
 use crate::core::registry::Registry;
 use anyhow::Result;
 use clap::{Parser, Subcommand};
-use std::io::{self, Read};
+use std::io::{self, Read, Write};
 
 #[derive(Parser)]
 #[command(
@@ -85,7 +85,8 @@ fn main() -> Result<()> {
             // 打印结果 (标准输出)
             // 注意：如果是二进制数据，直接转 String 会报错。这里为了 MVP 先简单处理。
             let result_str = String::from_utf8_lossy(&output);
-            print!("{}", result_str);
+            println!("{}", result_str);
+            io::stdout().flush()?;
         }
     }
 
